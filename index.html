@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MA Solutions | حلول برمجية وتقنية بلغة Python</title>
+<meta name="description" content="MA Solutions: خدمات وحلول برمجية وتقنية مع التركيز على Python والبرمجيات والأتمتة.">
+<script>
+/* ===== إعدادات Firebase: بدّل كل قيمة PASTE_... بقيمة مشروعك ===== */
+window.FB_CONFIG={apiKey:"PASTE_API_KEY",authDomain:"PASTE_PROJECT_ID.firebaseapp.com",projectId:"PASTE_PROJECT_ID",appId:"PASTE_APP_ID"};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--bg:#060b14;--bg2:#0b1424;--card:#0e1a2e;--line:#1d2c47;--gold:#e0b04a;--gold2:#f3cf75;--silver:#dde2ea;--muted:#8f9bb0;--blue:#3a86e0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--silver)}
+.gold-text{background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem 1.5rem;border-radius:.6rem;font-weight:700;transition:.2s;cursor:pointer}
+.btn-gold{background:linear-gradient(90deg,var(--gold2),var(--gold));color:#0a1020}
+.btn-gold:hover{filter:brightness(1.1)}
+.btn-line{border:1px solid var(--silver);color:var(--silver)}
+.btn-line:hover{border-color:var(--gold);color:var(--gold)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1rem}
+.svc{padding:1.5rem;transition:border-color .2s}
+.svc:hover{border-color:var(--gold)}
+.ico{width:3rem;height:3rem;border-radius:.75rem;background:linear-gradient(135deg,var(--gold2),var(--gold));display:grid;place-items:center;color:#0a1020;margin-bottom:1rem}
+.ico svg{width:1.5rem;height:1.5rem}
+.sec{padding:5rem 0}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+.h2{font-size:clamp(1.6rem,4vw,2.25rem);font-weight:900;color:#fff}
+.bar{width:4rem;height:3px;background:var(--gold);margin:.9rem 0 0;border-radius:2px}
+.center .bar{margin-inline:auto}
+.code{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;line-height:1.9;background:#08101d;border:1px solid var(--line);border-radius:1rem;box-shadow:0 0 60px rgba(58,134,224,.12),0 0 0 1px rgba(224,176,74,.12)}
+.k{color:var(--blue)}.s{color:var(--gold2)}.c{color:#5b6b86}
+.cursor{display:inline-block;width:.5rem;height:1rem;background:var(--gold2);vertical-align:middle;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.chip{padding:.4rem 1.1rem;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-weight:600;cursor:pointer;transition:.2s}
+.chip.on,.chip:hover{background:var(--gold);color:#0a1020;border-color:var(--gold)}
+.work{transition:opacity .25s,transform .25s}
+.work.hide{display:none}
+input,textarea{width:100%;background:#08101d;border:1px solid var(--line);border-radius:.6rem;padding:.75rem 1rem;color:#fff;font-family:inherit}
+input::placeholder,textarea::placeholder{color:#5b6b86}
+.empty{border:1px dashed var(--line);border-radius:1rem}
+#menu{display:none}#menu.open{display:flex}
+@media(min-width:768px){#menu{display:flex!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cursor{animation:none}}
+#adminApp{position:fixed;inset:0;z-index:100;overflow:auto;background:var(--bg)}
+#adminApp label{display:block;font-size:.85rem;font-weight:600;margin-bottom:.25rem}
+#adminApp select{width:100%;background:#08101d;border:1px solid var(--line);border-radius:.6rem;padding:.65rem .9rem;color:#fff;font-family:inherit}
+#adminApp .tab{padding:.5rem 1.2rem;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-weight:600}
+#adminApp .tab.on{background:var(--gold);color:#0a1020;border-color:var(--gold)}
+#adminApp .btn-d{background:transparent;border:1px solid #7a3340;color:#ff8d9b;padding:.3rem .8rem;font-size:.85rem}
+.gold{color:var(--gold2)}
+</style>
+</head>
+<body>
+
+<!-- الهيدر -->
+<header class="fixed top-0 inset-x-0 z-50" style="background:rgba(6,11,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)">
+  <div class="wrap flex items-center justify-between h-[72px]">
+    <a href="#home" class="flex items-center gap-3">
+      <img data-logo alt="شعار MA Solutions" class="h-11 w-11 rounded-full object-contain">
+      <span class="font-black text-lg text-white" dir="ltr">MA <span class="gold-text">Solutions</span></span>
+    </a>
+    <nav id="menu" class="absolute md:static top-[72px] inset-x-0 flex-col md:flex-row items-start md:items-center gap-1 md:gap-7 p-5 md:p-0" style="background:var(--bg2)">
+      <a class="nav py-2 hover:text-[var(--gold2)]" href="#home">الرئيسية</a>
+      <a class="nav py-2 hover:text-[var(--gold2)]" href="#about">من نحن</a>
+      <a class="nav py-2 hover:text-[var(--gold2)]" href="#services">خدماتنا</a>
+      <a class="nav py-2 hover:text-[var(--gold2)]" href="#cv">السيرة الذاتية</a>
+      <a class="nav py-2 hover:text-[var(--gold2)]" href="#works">أعمالنا</a>
+      <a class="nav py-2 hover:text-[var(--gold2)]" href="#reviews">آراء العملاء</a>
+      <a class="nav btn btn-gold md:hidden w-full mt-2" href="#contact">تواصل معنا</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="#contact" class="nav btn btn-gold hidden md:inline-flex">تواصل معنا</a>
+      <button id="burger" class="md:hidden p-2" aria-label="القائمة" aria-expanded="false">
+        <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- البانر الرئيسي -->
+<section id="home" class="relative pt-[72px] overflow-hidden" style="background:radial-gradient(ellipse at 20% 30%,rgba(58,134,224,.14),transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(224,176,74,.12),transparent 50%),var(--bg)">
+  <div class="wrap grid md:grid-cols-2 gap-12 items-center py-16 md:py-24">
+    <div>
+      <span class="inline-block px-4 py-1 rounded-full text-sm font-semibold mb-6" style="border:1px solid var(--gold);color:var(--gold2)">Python · برمجيات · أتمتة</span>
+      <h1 class="font-black text-white leading-tight" style="font-size:clamp(2.2rem,6vw,3.8rem)">نكتب الكود،<br><span class="gold-text">ونحل المشكلة.</span></h1>
+      <p class="mt-6 text-lg leading-8 max-w-xl" style="color:var(--muted)">MA Solutions علامة متخصصة في تقديم خدمات وحلول برمجية وتقنية، مع التركيز على Python والبرمجيات والأتمتة.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#contact" class="btn btn-gold">تواصل معنا</a>
+        <a href="#services" class="btn btn-line">استكشف خدماتنا</a>
+      </div>
+    </div>
+    <div class="code p-5">
+      <div class="flex gap-2 mb-4"><i class="w-3 h-3 rounded-full" style="background:#e0b04a"></i><i class="w-3 h-3 rounded-full" style="background:#dde2ea"></i><i class="w-3 h-3 rounded-full" style="background:#3a86e0"></i></div>
+<pre><span class="k">def</span> solve(problem):
+    data = []
+    <span class="k">for</span> x <span class="k">in</span> <span class="k">range</span>(problem.n):
+        data.append(automate(x))
+    <span class="k">return</span> data
+
+<span class="k">if</span> __name__ == <span class="s">"__main__"</span>:
+    <span class="c"># Code. Solve. Innovate.</span>
+    solve(your_idea)<span class="cursor"></span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- شركاء النجاح -->
+<section id="partners" class="py-12" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap text-center">
+    <h2 class="font-bold text-lg gold-text inline-block">شركاء النجاح</h2>
+    <div class="empty mt-5 py-8 px-4" style="color:var(--muted)">لا يوجد شركاء حالياً. هذه المساحة مخصصة لشركاء المستقبل.</div>
+  </div>
+</section>
+
+<!-- من نحن -->
+<section id="about" class="sec">
+  <div class="wrap grid md:grid-cols-2 gap-12 items-center">
+    <div class="card p-8 flex items-center justify-center" style="background:radial-gradient(circle at 50% 40%,#12223c,var(--card))">
+      <img data-logo alt="شعار MA Solutions" class="w-full max-w-[320px] rounded-full">
+    </div>
+    <div>
+      <h2 class="h2">حلول برمجية بدقة المطوّر الفرد</h2>
+      <div class="bar"></div>
+      <p class="mt-6 leading-8" style="color:var(--muted)">MA Solutions علامة يقودها Mahmoud Ali، مطوّر Python محترف. نقدّم خدمات وحلولاً برمجية وتقنية، ونركّز على Python والبرمجيات والأتمتة. العلامة ليست شركة مسجّلة بعد، وهذا يعني تواصلاً مباشراً مع من يكتب الكود فعلاً.</p>
+      <ul class="mt-6 space-y-3">
+        <li class="flex gap-3"><span class="gold-text font-black">✓</span>كود نظيف وقابل للصيانة</li>
+        <li class="flex gap-3"><span class="gold-text font-black">✓</span>حلول مصممة حسب احتياجك</li>
+        <li class="flex gap-3"><span class="gold-text font-black">✓</span>تواصل مباشر عبر واتساب أو الهاتف</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- خدماتنا -->
+<section id="services" class="sec" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="center text-center mb-12"><h2 class="h2">خدماتنا</h2><div class="bar"></div><p class="mt-4" style="color:var(--muted)">ست خدمات برمجية وتقنية تغطي احتياجك</p></div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <article class="card svc"><div class="ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div><h3 class="font-bold text-white text-lg">تطوير تطبيقات Python</h3><p class="mt-2 text-sm leading-7" style="color:var(--muted)">تطبيقات مبنية بلغة Python لتلبية فكرتك بوضوح.</p></article>
+      <article class="card svc"><div class="ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3 class="font-bold text-white text-lg">برمجة الأنظمة</h3><p class="mt-2 text-sm leading-7" style="color:var(--muted)">أنظمة منظمة تدير عملك وبياناتك بكفاءة.</p></article>
+      <article class="card svc"><div class="ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2 3 7l9 5 9-5-9-5ZM3 12l9 5 9-5M3 17l9 5 9-5"/></svg></div><h3 class="font-bold text-white text-lg">حلول البرمجيات</h3><p class="mt-2 text-sm leading-7" style="color:var(--muted)">حلول برمجية متكاملة لمشكلات محددة في عملك.</p></article>
+      <article class="card svc"><div class="ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></div><h3 class="font-bold text-white text-lg">الأتمتة البرمجية</h3><p class="mt-2 text-sm leading-7" style="color:var(--muted)">أتمتة المهام المتكررة لتوفير وقتك وتقليل الأخطاء.</p></article>
+      <article class="card svc"><div class="ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5ZM14 3v5h5M9 13l-2 2 2 2M15 13l2 2-2 2"/></svg></div><h3 class="font-bold text-white text-lg">تطوير سكريبتات Python</h3><p class="mt-2 text-sm leading-7" style="color:var(--muted)">سكريبتات سريعة وموثوقة تنفذ المطلوب بدقة.</p></article>
+      <article class="card svc"><div class="ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><h3 class="font-bold text-white text-lg">معالجة وتحليل البيانات</h3><p class="mt-2 text-sm leading-7" style="color:var(--muted)">تنظيف البيانات ومعالجتها وتحويلها إلى معلومات مفيدة.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- الإحصائيات -->
+<section id="stats" class="py-14" style="background:linear-gradient(180deg,var(--bg),#0a1626);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+      <div class="card p-6"><div class="text-4xl font-black gold-text">6</div><div class="mt-1 font-semibold text-white">خدمات متخصصة</div></div>
+      <div class="card p-6"><div class="text-4xl font-black gold-text" dir="ltr">Python</div><div class="mt-1 font-semibold text-white">لغة العمل الأساسية</div></div>
+      <div class="card p-6"><div class="text-4xl font-black gold-text">نظيف</div><div class="mt-1 font-semibold text-white">كود قابل للصيانة</div></div>
+      <div class="card p-6"><div class="text-4xl font-black gold-text">مباشر</div><div class="mt-1 font-semibold text-white">تواصل مع المطوّر</div></div>
+    </div>
+    <p class="text-center text-sm mt-5" style="color:var(--muted)">لا نعرض أرقاماً غير موثقة. ستُضاف إنجازاتنا الفعلية هنا عند توفرها.</p>
+  </div>
+</section>
+
+<!-- السيرة الذاتية -->
+<section id="cv" class="sec" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="center text-center mb-10"><h2 class="h2">السيرة الذاتية</h2><div class="bar"></div></div>
+    <div id="cvBox"><div class="empty max-w-2xl mx-auto text-center py-10 px-6" style="color:var(--muted)">لم تتم إضافة بيانات بعد.</div></div>
+  </div>
+</section>
+
+<!-- أحدث الأعمال -->
+<section id="works" class="sec">
+  <div class="wrap">
+    <div class="center text-center mb-8"><h2 class="h2">أحدث الأعمال</h2><div class="bar"></div><p id="projNote" class="mt-4" style="color:var(--muted)">لا توجد مشاريع منشورة حالياً. هذه المجالات التي ستظهر فيها أعمالنا.</p></div>
+    <div id="filters" class="flex flex-wrap justify-center gap-2 mb-8">
+      <button class="chip on" data-f="all">الكل</button>
+      <button class="chip" data-f="app">تطبيقات</button>
+      <button class="chip" data-f="auto">أتمتة</button>
+      <button class="chip" data-f="script">سكريبتات</button>
+      <button class="chip" data-f="data">تحليل بيانات</button>
+    </div>
+    <div id="projGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="work card p-6 text-center" data-cat="app"><div class="empty py-10 mb-4 text-3xl gold-text" dir="ltr">&lt;/&gt;</div><span class="text-xs px-3 py-1 rounded-full" style="background:var(--bg);color:var(--gold2)">تطبيقات</span><h3 class="mt-3 font-bold text-white">مشروع قريباً</h3></div>
+      <div class="work card p-6 text-center" data-cat="auto"><div class="empty py-10 mb-4 text-3xl gold-text" dir="ltr">&lt;/&gt;</div><span class="text-xs px-3 py-1 rounded-full" style="background:var(--bg);color:var(--gold2)">أتمتة</span><h3 class="mt-3 font-bold text-white">مشروع قريباً</h3></div>
+      <div class="work card p-6 text-center" data-cat="script"><div class="empty py-10 mb-4 text-3xl gold-text" dir="ltr">&lt;/&gt;</div><span class="text-xs px-3 py-1 rounded-full" style="background:var(--bg);color:var(--gold2)">سكريبتات</span><h3 class="mt-3 font-bold text-white">مشروع قريباً</h3></div>
+      <div class="work card p-6 text-center" data-cat="data"><div class="empty py-10 mb-4 text-3xl gold-text" dir="ltr">&lt;/&gt;</div><span class="text-xs px-3 py-1 rounded-full" style="background:var(--bg);color:var(--gold2)">تحليل بيانات</span><h3 class="mt-3 font-bold text-white">مشروع قريباً</h3></div>
+    </div>
+    <div id="projDyn" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 hidden"></div>
+  </div>
+</section>
+
+<!-- آراء العملاء -->
+<section id="reviews" class="sec" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="center text-center mb-10"><h2 class="h2">آراء العملاء</h2><div class="bar"></div></div>
+    <div class="empty max-w-2xl mx-auto text-center py-12 px-6">
+      <p class="text-lg text-white font-semibold">لا توجد آراء موثقة حتى الآن</p>
+      <p class="mt-2" style="color:var(--muted)">سنعرض هنا آراء عملائنا الحقيقيين فور حصولنا عليها.</p>
+      <a href="#contact" class="btn btn-gold mt-6">ابدأ مشروعك معنا</a>
+    </div>
+  </div>
+</section>
+
+<!-- التواصل -->
+<section id="contact" class="sec">
+  <div class="wrap grid md:grid-cols-2 gap-10">
+    <div>
+      <h2 class="h2">تواصل معنا</h2><div class="bar"></div>
+      <p class="mt-5 leading-8" style="color:var(--muted)">اكتب فكرتك أو مشكلتك وسنرد عليك عبر واتساب مباشرة.</p>
+      <ul class="mt-6 space-y-4">
+        <li><a class="flex items-center gap-3 hover:text-[var(--gold2)]" href="https://wa.me/201210966833" target="_blank" rel="noopener"><span class="ico !mb-0 !w-10 !h-10"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-4-7.5L21 3l-1.2 4.2A9 9 0 0 1 21 12Z"/></svg></span><span>واتساب: <bdi dir="ltr">01210966833</bdi></span></a></li>
+        <li><a class="flex items-center gap-3 hover:text-[var(--gold2)]" href="tel:01210966833"><span class="ico !mb-0 !w-10 !h-10"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 17v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3l2 5-2.5 1.5a14 14 0 0 0 8 8L16 14l5 2Z"/></svg></span><span>الهاتف: <bdi dir="ltr">01210966833</bdi></span></a></li>
+        <li><a class="flex items-center gap-3 hover:text-[var(--gold2)]" href="mailto:masolutions.dev@gmail.com"><span class="ico !mb-0 !w-10 !h-10"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><bdi dir="ltr">masolutions.dev@gmail.com</bdi></a></li>
+        <li class="flex items-center gap-3"><span class="ico !mb-0 !w-10 !h-10"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>مصر</span></li>
+      </ul>
+    </div>
+    <form id="cform" class="card p-6 md:p-8 space-y-4">
+      <div><label for="n" class="block mb-1 text-sm font-semibold">الاسم</label><input id="n" required placeholder="اسمك الكامل"></div>
+      <div><label for="s" class="block mb-1 text-sm font-semibold">الخدمة المطلوبة</label>
+        <select id="s" class="w-full rounded-[.6rem] px-4 py-3 text-white" style="background:#08101d;border:1px solid var(--line);font-family:inherit">
+          <option>تطوير تطبيقات Python</option><option>برمجة الأنظمة</option><option>حلول البرمجيات</option><option>الأتمتة البرمجية</option><option>تطوير سكريبتات Python</option><option>معالجة وتحليل البيانات</option>
+        </select></div>
+      <div><label for="m" class="block mb-1 text-sm font-semibold">تفاصيل طلبك</label><textarea id="m" rows="4" required placeholder="اكتب فكرتك أو مشكلتك"></textarea></div>
+      <button class="btn btn-gold w-full" type="submit">أرسل عبر واتساب</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- الفوتر -->
+<footer style="background:var(--bg2);border-top:2px solid var(--gold)">
+  <div class="wrap py-12 grid md:grid-cols-3 gap-8">
+    <div>
+      <div class="flex items-center gap-3"><img data-logo alt="شعار MA Solutions" class="h-14 w-14 rounded-full object-contain"><span class="font-black text-xl text-white" dir="ltr">MA <span class="gold-text">Solutions</span></span></div>
+      <p class="mt-4 text-sm leading-7" style="color:var(--muted)">خدمات وحلول برمجية وتقنية بلغة Python. Code. Solve. Innovate.</p>
+      <a href="https://www.facebook.com/share/1AGTaVHmXL/" target="_blank" rel="noopener" class="btn btn-line mt-4 !py-2 !px-4 text-sm">Facebook</a>
+    </div>
+    <div>
+      <h4 class="font-bold text-white mb-3">روابط سريعة</h4>
+      <ul class="space-y-2 text-sm" style="color:var(--muted)">
+        <li><a class="hover:text-[var(--gold2)]" href="#home">الرئيسية</a></li><li><a class="hover:text-[var(--gold2)]" href="#about">من نحن</a></li><li><a class="hover:text-[var(--gold2)]" href="#services">خدماتنا</a></li><li><a class="hover:text-[var(--gold2)]" href="#works">أعمالنا</a></li><li><a class="hover:text-[var(--gold2)]" href="#contact">اتصل بنا</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-bold text-white mb-3">تواصل</h4>
+      <ul class="space-y-2 text-sm" style="color:var(--muted)">
+        <li><bdi dir="ltr">01210966833</bdi></li><li><bdi dir="ltr">masolutions.dev@gmail.com</bdi></li><li>مصر</li>
+      </ul>
+    </div>
+  </div>
+  <div class="text-center text-sm py-5" style="border-top:1px solid var(--line);color:var(--muted)">© <span id="yr"></span> MA Solutions. جميع الحقوق محفوظة.</div>
+</footer>
+
+<!-- لوحة التحكم: تظهر فقط عند فتح الرابط مع #admin -->
+<div id="adminApp" class="hidden">
+<div id="setup" class="hidden max-w-xl mx-auto p-6 mt-16 card text-center">
+  <h1 class="font-black text-xl gold mb-2">الإعداد غير مكتمل</h1>
+  <p style="color:var(--muted)">ضع إعدادات Firebase في أعلى ملف index.html (ابحث عن PASTE).</p>
+</div>
+<div id="login" class="hidden max-w-sm mx-auto p-6 mt-16">
+  <div class="text-center mb-6"><img data-logo alt="" class="h-24 w-24 mx-auto rounded-full"><h1 class="font-black text-xl mt-3">لوحة التحكم</h1></div>
+  <form id="lf" class="card p-6 space-y-4">
+    <div><label for="em">البريد الإلكتروني</label><input id="em" type="email" dir="ltr" required autocomplete="username"></div>
+    <div><label for="pw">كلمة المرور</label><input id="pw" type="password" dir="ltr" required autocomplete="current-password"></div>
+    <p id="le" class="text-sm text-[#ff8d9b]"></p>
+    <button class="btn btn-gold w-full" type="submit">دخول</button>
+  </form>
+  <a href="#home" class="block text-center mt-4 text-sm" style="color:var(--muted)">العودة للموقع</a>
+</div>
+<div id="panel" class="hidden max-w-4xl mx-auto p-4 md:p-8">
+  <header class="flex items-center justify-between mb-6">
+    <h1 class="font-black text-xl">لوحة التحكم <span class="gold">MA Solutions</span></h1>
+    <div class="flex gap-2"><a href="#home" class="tab">الموقع</a><button id="out" class="tab">خروج</button></div>
+  </header>
+  <div class="flex gap-2 mb-6"><button class="tab on" data-t="p">المشاريع</button><button class="tab" data-t="c">السيرة الذاتية</button></div>
+  <p id="msg" class="text-sm mb-4 min-h-[1.25rem]"></p>
+  <section id="tp">
+    <form id="pf" class="card p-5 grid md:grid-cols-2 gap-4 mb-6">
+      <div><label for="pt">اسم المشروع</label><input id="pt" required maxlength="80"></div>
+      <div><label for="pc">التصنيف</label><select id="pc"><option value="app">تطبيقات</option><option value="auto">أتمتة</option><option value="script">سكريبتات</option><option value="data">تحليل بيانات</option></select></div>
+      <div class="md:col-span-2"><label for="pd">وصف قصير</label><textarea id="pd" rows="2" maxlength="300"></textarea></div>
+      <div><label for="pl">رابط المشروع (اختياري)</label><input id="pl" dir="ltr" placeholder="https://..."></div>
+      <div><label for="pi">رابط صورة (اختياري)</label><input id="pi" dir="ltr" placeholder="https://..."></div>
+      <button class="btn btn-gold md:col-span-2" type="submit">إضافة المشروع</button>
+    </form>
+    <div id="pl-list" class="space-y-3"></div>
+  </section>
+  <section id="tc" class="hidden">
+    <form id="cf" class="card p-5 grid md:grid-cols-2 gap-4 mb-6">
+      <div><label for="ct">النوع</label><select id="ct"><option>خبرة</option><option>تعليم</option><option>مهارة</option><option>شهادة</option></select></div>
+      <div><label for="cn">العنوان</label><input id="cn" required maxlength="80"></div>
+      <div><label for="cs">الجهة / الفترة (اختياري)</label><input id="cs" maxlength="80"></div>
+      <div><label for="cd">تفاصيل (اختياري)</label><input id="cd" maxlength="300"></div>
+      <button class="btn btn-gold md:col-span-2" type="submit">إضافة</button>
+    </form>
+    <div id="cv-list" class="space-y-3"></div>
+  </section>
+</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+// قائمة الجوال + إغلاقها عند الضغط على رابط
+const menu=document.getElementById('menu'),burger=document.getElementById('burger');
+burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+document.querySelectorAll('.nav').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
+// ===== المحتوى الديناميكي (Firebase) =====
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+const CATS={app:'تطبيقات',auto:'أتمتة',script:'سكريبتات',data:'تحليل بيانات'};
+let P=[],C=[];
+const curF=()=>document.querySelector('#filters .chip.on').dataset.f;
+function projCard(p){
+  const c=el('article','card overflow-hidden');
+  if(p.img){const i=el('img','w-full h-44 object-cover');i.src=p.img;i.alt=p.title;i.loading='lazy';c.append(i)}
+  const b=el('div','p-5');
+  b.append(el('span','text-xs px-3 py-1 rounded-full',CATS[p.cat]||'مشروع'));
+  b.lastChild.style.cssText='background:var(--bg);color:var(--gold2)';
+  b.append(el('h3','mt-3 font-bold text-white text-lg',p.title));
+  if(p.desc)b.append(el('p','mt-2 text-sm leading-7 text-[var(--muted)]',p.desc));
+  if(/^https?:\/\//.test(p.link||'')){const a=el('a','btn btn-line mt-4 !py-1.5 !px-4 text-sm','عرض المشروع');a.href=p.link;a.target='_blank';a.rel='noopener';b.append(a)}
+  c.append(b);return c;
+}
+function renderWorks(){
+  const f=curF();
+  if(!P.length){document.querySelectorAll('.work').forEach(w=>w.classList.toggle('hide',f!=='all'&&w.dataset.cat!==f));return}
+  projGrid.classList.add('hidden');projDyn.classList.remove('hidden');projNote.textContent='من أعمالنا';
+  const list=P.filter(p=>f==='all'||p.cat===f);
+  projDyn.replaceChildren(...(list.length?list.map(projCard):[el('p','col-span-full text-center text-[var(--muted)] py-8','لا توجد مشاريع في هذا التصنيف بعد.')]));
+}
+function renderCV(){
+  if(!C.length)return;
+  const g={};C.forEach(x=>(g[x.type]=g[x.type]||[]).push(x));
+  cvBox.replaceChildren(...Object.keys(g).map(t=>{
+    const w=el('div','mb-8');w.append(el('h3','text-xl font-black gold-text mb-4',t));
+    const grid=el('div','grid md:grid-cols-2 gap-4');
+    g[t].forEach(x=>{const c=el('div','card p-5');c.append(el('h4','font-bold text-white',x.title));
+      if(x.sub)c.append(el('div','text-sm mt-1 text-[var(--gold2)]',x.sub));
+      if(x.details)c.append(el('p','text-sm mt-2 leading-7 text-[var(--muted)]',x.details));grid.append(c)});
+    w.append(grid);return w}));
+}
+document.querySelectorAll('#filters .chip').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#filters .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderWorks();
+});
+(function(){
+  const cfg=window.FB_CONFIG;
+  if(typeof firebase==='undefined'||!cfg||!cfg.apiKey||cfg.apiKey.startsWith('PASTE'))return;
+  firebase.initializeApp(cfg);const db=firebase.firestore();
+  db.collection('projects').orderBy('createdAt','desc').onSnapshot(s=>{P=s.docs.map(d=>d.data());renderWorks()},()=>{});
+  db.collection('cv').orderBy('createdAt','desc').onSnapshot(s=>{C=s.docs.map(d=>d.data());renderCV()},()=>{});
+})();
+// نموذج التواصل -> واتساب
+document.getElementById('cform').onsubmit=e=>{
+  e.preventDefault();
+  const t=`مرحباً MA Solutions\nالاسم: ${n.value}\nالخدمة: ${s.value}\nالتفاصيل: ${m.value}`;
+  window.open('https://wa.me/201210966833?text='+encodeURIComponent(t),'_blank');
+};
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// ===== لوحة التحكم =====
+(function(){
+  const $=id=>document.getElementById(id),app=$('adminApp'),show=(id,on)=>$(id).classList.toggle('hidden',!on);
+  let ready=false;
+  function route(){const on=location.hash==='#admin';app.classList.toggle('hidden',!on);document.documentElement.style.overflow=on?'hidden':'';if(on)init()}
+  function init(){
+    if(ready)return;ready=true;
+    const cfg=window.FB_CONFIG;
+    if(typeof firebase==='undefined'||!cfg||!cfg.apiKey||cfg.apiKey.startsWith('PASTE')){show('setup',true);return}
+    if(!firebase.apps.length)firebase.initializeApp(cfg);
+    const auth=firebase.auth(),db=firebase.firestore(),TS=()=>firebase.firestore.FieldValue.serverTimestamp();
+    const say=(t,bad)=>{$('msg').textContent=t;$('msg').style.color=bad?'#ff8d9b':'#7be0a0'};
+    const fail=e=>say(e.code==='permission-denied'?'هذا الحساب غير مخوّل بالتعديل.':'حدث خطأ: '+e.message,true);
+    auth.onAuthStateChanged(u=>{show('login',!u);show('panel',!!u);if(u)watch()});
+    $('lf').onsubmit=e=>{e.preventDefault();$('le').textContent='';
+      auth.signInWithEmailAndPassword($('em').value,$('pw').value).catch(()=>$('le').textContent='بيانات الدخول غير صحيحة.')};
+    $('out').onclick=()=>auth.signOut();
+    document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{
+      document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));
+      show('tp',b.dataset.t==='p');show('tc',b.dataset.t==='c')});
+    function list(col,box,line){
+      db.collection(col).orderBy('createdAt','desc').onSnapshot(sn=>{
+        $(box).replaceChildren(...(sn.empty?[el('p','text-[var(--muted)]','لا توجد عناصر بعد.')]:sn.docs.map(d=>{
+          const r=el('div','card p-4 flex items-center justify-between gap-3'),t=el('div'),[a,b]=line(d.data());
+          t.append(el('div','font-bold',a),el('div','text-sm text-[var(--muted)]',b));
+          const x=el('button','btn btn-d','حذف');
+          x.onclick=()=>{if(confirm('تأكيد الحذف؟'))d.ref.delete().then(()=>say('تم الحذف.')).catch(fail)};
+          r.append(t,x);return r})))},fail)}
+    let started=false;
+    function watch(){if(started)return;started=true;
+      list('projects','pl-list',p=>[p.title,CATS[p.cat]||'']);
+      list('cv','cv-list',c=>[c.title,[c.type,c.sub].filter(Boolean).join(' - ')])}
+    $('pf').onsubmit=e=>{e.preventDefault();
+      db.collection('projects').add({title:$('pt').value.trim(),cat:$('pc').value,desc:$('pd').value.trim(),link:$('pl').value.trim(),img:$('pi').value.trim(),createdAt:TS()})
+        .then(()=>{say('تمت إضافة المشروع.');e.target.reset()}).catch(fail)};
+    $('cf').onsubmit=e=>{e.preventDefault();
+      db.collection('cv').add({type:$('ct').value,title:$('cn').value.trim(),sub:$('cs').value.trim(),details:$('cd').value.trim(),createdAt:TS()})
+        .then(()=>{say('تمت الإضافة.');e.target.reset()}).catch(fail)};
+  }
+  addEventListener('hashchange',route);route();
+})();
+</script>
+<script>
+// الشعار مدمج داخل الملف
+const LOGO="data:image/webp;base64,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";
+document.querySelectorAll('[data-logo]').forEach(i=>i.src=LOGO);
+const ic=document.createElement('link');ic.rel='icon';ic.href=LOGO;document.head.append(ic);
+</script>
+</body>
+</html>
